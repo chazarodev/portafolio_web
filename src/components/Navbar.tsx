@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { useTheme } from "../hooks/useTheme";
 import { Link, useLocation } from "react-router-dom"
 
 
@@ -11,6 +12,7 @@ const activeClass = `
 export default function Navbar() {
 
     const [open, setOpen] = useState(false);
+    const { theme, toggleTheme } = useTheme();
     const location = useLocation();
 
   return (
@@ -48,6 +50,20 @@ export default function Navbar() {
                     )
                 })}
             </ul>
+            
+            {/* Theme toggle (iOS switch) */}
+            <button onClick={toggleTheme} className={`
+                relative w-12 h-6 flex items-center rounded-full transition-colors duration-300
+                ${theme === "dark" ? "bg-[#58a6ff]" : "bg-gray-400"}
+                `}
+            >
+                <span 
+                    className={`
+                        absolute w-5 h-5 bg-white rounded-full shadow-md transform transition-transform duration-300
+                        ${theme === "dark" ? "translate-x-6" : "translate-x-1"}
+                        `}
+                />
+            </button>
 
             {/* Mobile button */}
             <button className="md:hidden text-[#c9d1d9] text-2xl" onClick={() => setOpen(true)}>
