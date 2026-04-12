@@ -1,19 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=BJ+Cree:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 @import "tailwindcss";
 
-/* ❌ ELIMINADO: @variant dark */
+/* ELIMINADO: @variant dark */
 
-/* 🎨 PALETA PRINCIPAL */
+/* PALETA PRINCIPAL */
 @theme {
-  --color-light-shades: #e6edf3;
-  --color-light-accent: #9fbad1;
-  --color-brand: #58a6ff;
-  --color-dark-accent: #1f2937;
-  --color-dark-shades: #0d1117;
+  --color-light-shades: #F7F9FC;
+  --color-light-accent: #8A9BAB;
+  --color-brand: #3ECF8E;
+  --color-dark-accent: #1E293B;
+  --color-dark-shades: #0F172A;
 
   --animate-noise: noiseMove 0.2s steps(2) infinite;
 
-  --font-mono: "Space Mono", sans-serif;
+  --font-mono: "Space Mono", monospace;
 
   @keyframes noiseMove {
     0%, 100% { transform: translate(0, 0); }
@@ -26,12 +26,18 @@
 }
 
 /* 🌙 MODO OSCURO */
-@theme .dark {
-  --color-light-shades: #cdd6dd;
-  --color-light-accent: #8aa2b8;
+.dark {
+  --color-light-shades: #D7E2EB;
+  --color-light-accent: #9FBAD1;
   --color-brand: #58a6ff;
-  --color-dark-accent: #111827;
-  --color-dark-shades: #0a0f14;
+  --color-dark-accent: #0D1117;
+  --color-dark-shades: #05070A;
+}
+
+/* Clases de utilidad manuales */
+@utility space-mono-regular {
+  font-family: var(--font-mono);
+  font-weight: 400;
 }
 
 /* Tipografías */

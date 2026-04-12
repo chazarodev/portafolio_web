@@ -3,14 +3,13 @@ import DashboardCard from "../ui/DashboardCard";
 export default function SkillsCard() {
   const skills = [
     "React",
+    "TypeScript",
     "Node.js",
     "Python",
     "Linux",
-    "TypeScript",
     "Tailwind",
     "Vite",
     "React Three Fiber",
-    "Node.js",
     "Git",
   ];
 

@@ -1,9 +1,10 @@
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useEffect } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-export default function FloatingParticles() {
+export default function FloatingParticles({ color }: { color: string }) {
   const ref = useRef<THREE.Points | null>(null);
+  const materialRef = useRef<THREE.PointsMaterial | null>(null);
 
   // Generar posiciones aleatorias
   const particles = useMemo(() => {
@@ -11,17 +12,25 @@ export default function FloatingParticles() {
     const positions = new Float32Array(count * 3);
 
     for (let i = 0; i < count * 3; i++) {
-      positions[i] = (Math.random() - 0.5) * 10; // rango -5 a 5
+      positions[i] = (Math.random() - 0.5) * 10;
     }
 
     return positions;
   }, []);
 
+  // 🔥 Actualizar material cuando cambia el color
+  useEffect(() => {
+    if (materialRef.current) {
+      materialRef.current.color = new THREE.Color(color);
+      materialRef.current.needsUpdate = true;
+    }
+  }, [color]);
+
+  // Animación
   useFrame((state) => {
     const t = state.clock.getElapsedTime();
     if (!ref.current) return;
 
-    // Movimiento suave tipo "flotación"
     ref.current.rotation.y = t * 0.05;
     ref.current.rotation.x = Math.sin(t * 0.1) * 0.05;
   });
@@ -36,8 +45,9 @@ export default function FloatingParticles() {
       </bufferGeometry>
 
       <pointsMaterial
+        ref={materialRef}
         size={0.06}
-        color="#9fbad1"
+        color={color}
         transparent
         opacity={0.7}
         sizeAttenuation
