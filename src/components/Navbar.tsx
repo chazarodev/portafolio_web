@@ -17,10 +17,24 @@ export default function Navbar() {
 
             {/* Desktop menu */}
             <ul className="hidden md:flex gap-6 text-sm">
-                <li><Link to="/" className="hover:text-[#58a6ff]">Home</Link></li>
-                <li><Link to="/sobre-mi" className="hover:text-[#58a6ff]">Sobre mí</Link></li>
-                <li><Link to="/proyectos" className="hover:text-[#58a6ff]">Proyectos</Link></li>
-                <li><Link to="/contacto" className="hover:text-[#58a6ff]">Contacto</Link></li>
+                {[
+                    { to: "/", label: "Home" },
+                    { to: "/sobre-mi", label: "Sobre mí" },
+                    { to: "/proyectos", label: "Proyectos" },
+                    { to: "/contacto", label: "Contacto" },
+                ].map((item) => (
+                    <li key={item.to}>
+                        <Link to={item.to} 
+                        className="
+                        relative 
+                        after:content-[''] after:absolute after:left-0 after:-bottom-1 
+                        after:w-0 after:h-0.5 after:bg-[#58a6ff]
+                        after:transition-all after:duration-300 
+                        hover:after:w-full">
+                            {item.label}
+                        </Link>
+                    </li>
+                ))}
             </ul>
 
             {/* Mobile button */}
