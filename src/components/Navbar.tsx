@@ -38,20 +38,55 @@ export default function Navbar() {
             </ul>
 
             {/* Mobile button */}
-            <button className="md:hidden text-[#c9d1d9]" onClick={() => setOpen(!open)}>
-                {open ? "✕" : "☰"}
+            <button className="md:hidden text-[#c9d1d9] text-2xl" onClick={() => setOpen(true)}>
+                ☰
             </button>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Overlay */}
         {open && (
-            <ul className="md:hidden flex flex-col gap-4 px-6 pb-4 text-sm bg-[#0d1117] border-t border-[#30363d]">
-                <li><Link to="/" onClick={() => setOpen(false)}>Home</Link></li>
-                <li><Link to="/sobre-mi" onClick={() => setOpen(false)}>Sobre mí</Link></li>
-                <li><Link to="/proyectos" onClick={() => setOpen(false)}>Proyectos</Link></li>
-                <li><Link to="/contacto" onClick={() => setOpen(false)}>Contacto</Link></li>
-            </ul>
+            <div className="fixed inset-0 bg-black/50 backdrop-blur-sm md:hidden" onClick={() => setOpen(false)}/>
         )}
+
+        {/* Slide-in menu */}
+        <div
+            className={`
+                fixed top-0 left-0 h-full w-64 bg-[#0d1117] border-r border-[#30363d]
+                transform transition-transform duration-300 md:hidden z-50
+                ${open ? "translate-x-0" : "-translate-x-full"}
+            `}
+        >
+            <div className="flex justify-between items-center px-4 py-4 border-b border-[#30363d]">
+                <span className="text-[#58a6ff] font-bold text-lg">{"<menu />"}</span>
+                <button className="text-2xl" onClick={() => setOpen(false)}>
+                    ✕
+                </button>
+            </div>        
+        
+            <ul className="flex flex-col gap-6 px-6 py-6 text-sm">
+                {[
+                    {to: "/", label: "Home" },
+                    {to: "/sobre-mi", label: "Sobre mí" },
+                    {to: "/proyectos", label: "Proyectos" },
+                    {to: "/contacto", label: "Contacto" },
+                ].map((item) => (
+                    <li key={item.to}>
+                        <Link to={item.to}
+                        onClick={() => setOpen(false)}
+                        className="
+                        relative block w-fit
+                        after:content-[''] after:absolute after:left-0 after:-bottom-1
+                        after:w-0 after:h-0.5 after:bg-[#58a6ff]
+                        after:transition-all after:duration-300
+                        hover:after:w-full  ">
+                            {item.label}
+                        </Link>
+                    </li>
+                ))}
+            </ul>
+        </div>
     </nav>
   )
 }
+
+        
