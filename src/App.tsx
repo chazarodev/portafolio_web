@@ -6,6 +6,8 @@ import Contact from "./pages/Contact"
 import './App.css'
 import Navbar from "./components/Navbar"
 import Hero from "./components/Hero"
+// import Showcase from "./components/Showcase"
+import Showcase3D from "./components/Showcase3D"
 
 function App() {
 
@@ -13,6 +15,7 @@ function App() {
     <BrowserRouter>
       <Navbar />
       <Hero />
+      <Showcase3D />
       <Routes>
         <Route>
           <Route path="/" element={<Home />} />
