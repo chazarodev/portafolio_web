@@ -3,9 +3,19 @@
 
 @variant dark (&:where(.dark, .dark *));
 
-@keyframes noiseMove {
-  0% { transform: translate(0, 0); }
-  100% { transform: translate(-20px, -20px); }
+@theme {
+  /* Registramos la animación para que Tailwind genere la clase 'animate-noise' */
+  --animate-noise: noiseMove 0.2s steps(2) infinite;
+
+  /* Definimos los frames de la animación */
+  @keyframes noiseMove {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-1%, -1%); }
+    30% { transform: translate(1%, 1%); }
+    50% { transform: translate(-0.5%, 0.5%); }
+    70% { transform: translate(0.5%, -0.5%); }
+    90% { transform: translate(-1%, 1%); }
+  }
 }
 
 @theme {
