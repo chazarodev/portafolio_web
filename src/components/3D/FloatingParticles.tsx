@@ -37,7 +37,7 @@ export default function FloatingParticles() {
 
       <pointsMaterial
         size={0.06}
-        color="#58a6ff"
+        color="#9fbad1"
         transparent
         opacity={0.7}
         sizeAttenuation

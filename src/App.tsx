@@ -16,13 +16,11 @@ function App() {
       <Navbar />
       <Hero />
       <Showcase3D />
-      <Routes>
-        <Route>
+     <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/sobre-mi" element={<About />} />
           <Route path="/proyectos" element={<Projects />} />
           <Route path="/contacto" element={<Contact />} />
-        </Route>
       </Routes>
     </BrowserRouter>
   )

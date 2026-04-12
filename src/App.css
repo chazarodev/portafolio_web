@@ -4,10 +4,20 @@
 @variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Registramos la animación para que Tailwind genere la clase 'animate-noise' */
-  --animate-noise: noiseMove 0.2s steps(2) infinite;
 
-  /* Definimos los frames de la animación */
+/* 🎨 Tu paleta personalizada */
+--color-light-shades: #e6edf3;
+--color-light-accent: #9fbad1;
+--color-brand: #58a6ff;
+--color-dark-accent: #1f2937;
+--color-dark-shades: #0d1117;
+
+/* Registramos la animación para que Tailwind genere la clase 'animate-noise' */
+--animate-noise: noiseMove 0.2s steps(2) infinite;
+
+--font-mono: "Space Mono", sans-serif; 
+
+/* Definimos los frames de la animación */
   @keyframes noiseMove {
     0%, 100% { transform: translate(0, 0); }
     10% { transform: translate(-1%, -1%); }
@@ -18,10 +28,14 @@
   }
 }
 
-@theme {
-  --font-mono: "Space+Mono", sans-serif; 
+/* Opcional: modo oscuro basado en clase */
+@theme .dark {
+  --color-light-shades: #cdd6dd;
+  --color-light-accent: #8aa2b8;
+  --color-brand: #58a6ff;
+  --color-dark-accent: #111827;
+  --color-dark-shades: #0a0f14;
 }
-
 .space-mono-regular {
   font-family: "Space Mono", monospace;
   font-weight: 400;

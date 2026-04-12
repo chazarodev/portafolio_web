@@ -16,11 +16,11 @@ export default function Navbar() {
     const location = useLocation();
 
   return (
-    <nav className="w-full bg-[#0d1117] border-b border-[#30363d] text-[#c9d1d9] font-mono">
+    <nav className="w-full bg-dark-shades border-b border-dark-accent text-light-shades font-mono">
         <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
 
             {/* Logo */}
-            <Link to="/" className="text-lg font-bold text-[#58a6ff]">
+            <Link to="/" className="text-lg font-bold text-brand">
                 {"<alberto.dev />"}
             </Link>
 
@@ -40,7 +40,7 @@ export default function Navbar() {
                             className={`
                                 relative 
                                 after:content-[''] after:absolute after:left-0 after:-bottom-1 
-                                after:w-0 after:h-0.5 after:bg-[#58a6ff]
+                                after:w-0 after:h-0.5 after:bg-brand
                                 after:transition-all after:duration-300 
                                 ${isActive ? activeClass : "after:w-0 hover:after:w-full"}
                                 `}>
@@ -54,19 +54,19 @@ export default function Navbar() {
             {/* Theme toggle (iOS switch) */}
             <button onClick={toggleTheme} className={`
                 relative w-12 h-6 flex items-center rounded-full transition-colors duration-300
-                ${theme === "dark" ? "bg-[#58a6ff]" : "bg-gray-400"}
+                ${theme === "dark" ? "bg-brand" : "bg-light-shades"}
                 `}
             >
                 <span 
                     className={`
-                        absolute w-5 h-5 bg-white rounded-full shadow-md transform transition-transform duration-300
+                        absolute w-5 h-5 bg-light-accent rounded-full shadow-md transform transition-transform duration-300
                         ${theme === "dark" ? "translate-x-6" : "translate-x-1"}
                         `}
                 />
             </button>
 
             {/* Mobile button */}
-            <button className="md:hidden text-[#c9d1d9] text-2xl" onClick={() => setOpen(true)}>
+            <button className="md:hidden text-light-shades text-2xl" onClick={() => setOpen(true)}>
                 ☰
             </button>
         </div>
@@ -79,13 +79,13 @@ export default function Navbar() {
         {/* Slide-in menu */}
         <div
             className={`
-                fixed top-0 left-0 h-full w-64 bg-[#0d1117] border-r border-[#30363d]
+                fixed top-0 left-0 h-full w-64 bg-dark-shades border-r border-dark-accent
                 transform transition-transform duration-300 md:hidden z-50
                 ${open ? "translate-x-0" : "-translate-x-full"}
             `}
         >
-            <div className="flex justify-between items-center px-4 py-4 border-b border-[#30363d]">
-                <span className="text-[#58a6ff] font-bold text-lg">{"<menu />"}</span>
+            <div className="flex justify-between items-center px-4 py-4 border-b border-dark-accent">
+                <span className="text-brand font-bold text-lg">{"<menu />"}</span>
                 <button className="text-2xl" onClick={() => setOpen(false)}>
                     ✕
                 </button>
@@ -107,7 +107,7 @@ export default function Navbar() {
                             className={`
                                 relative block w-fit
                                 after:content-[''] after:absolute after:left-0 after:-bottom-1
-                                after:w-0 after:h-0.5 after:bg-[#58a6ff]
+                                after:w-0 after:h-0.5 after:bg-brand
                                 after:transition-all after:duration-300
                                 ${isActive ? activeClass : "after:w-0"}
                                 `}
