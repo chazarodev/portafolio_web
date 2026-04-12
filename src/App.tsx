@@ -8,6 +8,10 @@ import Hero from "./components/Hero"
 // import Showcase from "./components/Showcase"
 import Showcase3D from "./components/Showcase3D"
 import About from "./components/About"
+import DashboardSection from "./components/layout/DashboardSection";
+import AboutCard from "./components/dashboard/AboutCard";
+import SkillsCard from "./components/dashboard/SkillsCard";
+
 
 function App() {
 
@@ -16,7 +20,10 @@ function App() {
       <Navbar />
       <Hero />
       <Showcase3D />
-      <About />
+      <DashboardSection>
+        <AboutCard />
+        <SkillsCard />
+      </DashboardSection>
      <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/sobre-mi" element={<About />} />
