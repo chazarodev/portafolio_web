@@ -1,10 +1,17 @@
 import { useState } from "react"
-import { Link, } from "react-router-dom"
+import { Link, useLocation } from "react-router-dom"
 
 
+//Crear una clase Tailwind que simula un glow neón
+const activeClass = `
+    text-[#58a6ff]
+    after:w-full
+    drop-shadow-[0_0_6px_#58a6ff]
+`
 export default function Navbar() {
 
     const [open, setOpen] = useState(false);
+    const location = useLocation();
 
   return (
     <nav className="w-full bg-[#0d1117] border-b border-[#30363d] text-[#c9d1d9] font-mono">
@@ -22,19 +29,24 @@ export default function Navbar() {
                     { to: "/sobre-mi", label: "Sobre mí" },
                     { to: "/proyectos", label: "Proyectos" },
                     { to: "/contacto", label: "Contacto" },
-                ].map((item) => (
-                    <li key={item.to}>
-                        <Link to={item.to} 
-                        className="
-                        relative 
-                        after:content-[''] after:absolute after:left-0 after:-bottom-1 
-                        after:w-0 after:h-0.5 after:bg-[#58a6ff]
-                        after:transition-all after:duration-300 
-                        hover:after:w-full">
-                            {item.label}
-                        </Link>
-                    </li>
-                ))}
+                ].map((item) => {
+                    const isActive = location.pathname === item.to;
+
+                    return (
+                        <li key={item.to}>
+                            <Link to={item.to} 
+                            className={`
+                                relative 
+                                after:content-[''] after:absolute after:left-0 after:-bottom-1 
+                                after:w-0 after:h-0.5 after:bg-[#58a6ff]
+                                after:transition-all after:duration-300 
+                                ${isActive ? activeClass : "after:w-0 hover:after:w-full"}
+                                `}>
+                                {item.label}
+                            </Link>
+                        </li>
+                    )
+                })}
             </ul>
 
             {/* Mobile button */}
@@ -69,24 +81,30 @@ export default function Navbar() {
                     {to: "/sobre-mi", label: "Sobre mí" },
                     {to: "/proyectos", label: "Proyectos" },
                     {to: "/contacto", label: "Contacto" },
-                ].map((item) => (
-                    <li key={item.to}>
-                        <Link to={item.to}
-                        onClick={() => setOpen(false)}
-                        className="
-                        relative block w-fit
-                        after:content-[''] after:absolute after:left-0 after:-bottom-1
-                        after:w-0 after:h-0.5 after:bg-[#58a6ff]
-                        after:transition-all after:duration-300
-                        hover:after:w-full  ">
-                            {item.label}
-                        </Link>
-                    </li>
-                ))}
+                ].map((item) => {
+                    const isActive = location.pathname === item.to;
+
+                    return (
+                        <li key={item.to}>
+                            <Link to={item.to}
+                            onClick={() => setOpen(false)}
+                            className={`
+                                relative block w-fit
+                                after:content-[''] after:absolute after:left-0 after:-bottom-1
+                                after:w-0 after:h-0.5 after:bg-[#58a6ff]
+                                after:transition-all after:duration-300
+                                ${isActive ? activeClass : "after:w-0"}
+                                `}
+                            >
+                                {item.label}
+                            </Link>
+                        </li>
+                    )
+                })}
             </ul>
         </div>
     </nav>
-  )
+  );
 }
 
         
