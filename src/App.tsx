@@ -1,6 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import Home from "./pages/Home"
-import About from "./pages/About"
 import Projects from "./pages/Projects"
 import Contact from "./pages/Contact"
 import './App.css'
@@ -8,6 +7,7 @@ import Navbar from "./components/Navbar"
 import Hero from "./components/Hero"
 // import Showcase from "./components/Showcase"
 import Showcase3D from "./components/Showcase3D"
+import About from "./components/About"
 
 function App() {
 
@@ -16,6 +16,7 @@ function App() {
       <Navbar />
       <Hero />
       <Showcase3D />
+      <About />
      <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/sobre-mi" element={<About />} />
