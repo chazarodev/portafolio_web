@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 export default function DashboardCard({
   title,
   children,
@@ -8,7 +10,11 @@ export default function DashboardCard({
   className?: string;
 }) {
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      viewport={{ once: true }}
       className={`
         bg-dark-accent border border-brand/30 rounded-xl p-6
         shadow-[0_0_20px_rgba(88,166,255,0.05)]
@@ -22,6 +28,6 @@ export default function DashboardCard({
       </h3>
 
       {children}
-    </div>
+    </motion.div>
   );
 }
