@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import ProjectCard from "../ProjectCard";
+
 
 export default function DashboardSection({
   children,
@@ -28,15 +28,8 @@ export default function DashboardSection({
           },
         }}
       >
-        {children}    
-        <ProjectCard 
-          title="Sistema de facturación CFDI 4.0"
-          description="Plataforma SaaS para gestionar facturas XML, validación SAT y panel administrativo."
-          stack={["React", "TypeScript", "Node.js", "MySQL", "Tailwind"]}
-          status="Planeación"
-        />
+        {children}
       </motion.div>
-
     </section>
   );
 }
