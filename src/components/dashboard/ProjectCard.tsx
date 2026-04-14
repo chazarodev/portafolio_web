@@ -60,7 +60,7 @@ export default function ProjectCard({
         />
 
         {/* Líneas horizontales tipo CRT */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.08] bg-[linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[length:100%_3px]" />
+      <div className="absolute inset-0 pointer-events-none opacity-[0.08] bg-[linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-size-[100%_3px]" />
 
       {/* Aberración cromática (RGB split) */}
       <motion.div
