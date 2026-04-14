@@ -3,7 +3,6 @@ import DashboardCard from "../ui/DashboardCard";
 export default function AboutCard() {
   return (
     <DashboardCard title="Sobre mí" className="lg:col-span-2">
-
       <p className="text-light-shades leading-relaxed mb-4">
         Soy <span className="text-brand font-semibold">Alberto</span>, 
         desarrollador web enfocado en crear interfaces modernas, limpias 
@@ -23,7 +22,6 @@ export default function AboutCard() {
         <span className="text-brand">Three.js</span> para crear 
         experiencias 3D interactivas.
       </p>
-
     </DashboardCard>
   );
 }

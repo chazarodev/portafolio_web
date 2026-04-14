@@ -5,11 +5,12 @@ import Contact from "./pages/Contact";
 import SectionTitle from "./components/ui/SectionTitle";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import Showcase3D from "./components/Showcase3D";
 import DashboardSection from "./components/layout/DashboardSection";
 import AboutCard from "./components/dashboard/AboutCard";
 import SkillsCard from "./components/dashboard/SkillsCard";
 import ProjectCard from "./components/dashboard/ProjectCard";
+import Footer from "./components/Footer";
+import ShowcaseImage from "./components/ShowcaseImage";
 
 export default function App() {
   return (
@@ -24,12 +25,15 @@ export default function App() {
           element={
             <>
               <Hero />
-              <Showcase3D />
+              <div className="absolute inset-0 pointer-events-none bg-linear-to-b from-transparent to-dark-accent/40" />
+              <ShowcaseImage />
+              <div className="h-1 w-full bg-linear-to-r from-transparent via-brand/40 to-transparent" />
               <DashboardSection>
                 <AboutCard />
                 <SkillsCard />
               </DashboardSection>
               <DashboardSection>
+              <div className="h-1 w-full bg-linear-to-r from-transparent via-brand/40 to-transparent" />
               <SectionTitle>Proyectos</SectionTitle>
                 <ProjectCard
                   title="Sistema de facturación CFDI 4.0"
@@ -72,6 +76,7 @@ export default function App() {
         <Route path="/contacto" element={<Contact />} />
 
       </Routes>
+      <Footer />
     </BrowserRouter>
   );
 }
