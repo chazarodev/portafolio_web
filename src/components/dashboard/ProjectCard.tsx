@@ -15,8 +15,6 @@ export default function ProjectCard({
   description,
   stack,
   status = "En desarrollo",
-  demo,
-  repo,
 }: ProjectCardProps) {
   
   // Generamos un patrón aleatorio por tarjeta
