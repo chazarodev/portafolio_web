@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export default function Projects() {
   return (
-    <section className="w-full bg-dark-shades py-24 px-6 md:px-12 min-h-screen">
+    <section className="pt-28 w-full bg-dark-shades py-24 px-6 md:px-12 min-h-screen">
       <div className="max-w-6xl mx-auto">
 
         {/* Título */}

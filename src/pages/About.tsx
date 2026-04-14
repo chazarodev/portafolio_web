@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 export default function AboutSection() {
   return (
-    <section className="relative w-full bg-dark-accent py-24 px-4 overflow-hidden">
+    <section className="pt-28 relative w-full bg-dark-accent py-24 px-4 overflow-hidden">
       {/* Gradiente superior para transición desde Showcase */}
       <div className="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-dark-shades/0 to-dark-accent/60 pointer-events-none" />
       {/* Contenedor principal */}

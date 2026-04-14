@@ -6,7 +6,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-linear-to-b from-brand/10 to-transparent pointer-events-none" />
 
       {/* Contenido centrado */}
-      <div className="max-w-400 mx-auto flex flex-col items-center text-center">
+      <div className="pt-28 max-w-400 mx-auto flex flex-col items-center text-center">
 
         {/* Terminal container */}
         <div className="

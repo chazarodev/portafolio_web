@@ -14,7 +14,19 @@ export default function Navbar() {
   const location = useLocation();
 
   return (
-    <nav className="w-full bg-dark-shades border-b border-dark-accent text-light-shades font-mono">
+    <nav className="
+    space-mono-regular
+    fixed top-4 left-1/2 -translate-x-1/2
+    w-[92%] md:w-[85%] lg:w-[75%]
+    z-50
+    backdrop-blur-xl bg-dark-shades/40
+    border border-dark-accent/40
+    shadow-[0_8px_30px_rgba(0,0,0,0.35)]
+    rounded-xl
+    px-6 py-3
+    supports-backdrop-filter:backdrop-blur-xl
+    text-brand
+    ">
       <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
 
         {/* Logo */}
